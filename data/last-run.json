@@ -1,0 +1,46 @@
+{
+  "started_at": "2026-12-14T18:48:22.721Z",
+  "site": "التوجيه المالي والإداري",
+  "departments": [
+    {
+      "id": "stores",
+      "name": "المخازن وإدارة الأصناف",
+      "sources": [
+        {
+          "label": "الهيئة العامة للخدمات الحكومية — المخازن",
+          "adapter": "gags-section",
+          "status": "ok",
+          "fetched": 72,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "http://www.gags.gov.eg/Book/index/3",
+              "status": 200,
+              "rows": 20
+            },
+            {
+              "url": "http://www.gags.gov.eg/Book/index/3?page=2",
+              "status": 200,
+              "rows": 20
+            },
+            {
+              "url": "http://www.gags.gov.eg/Book/index/3?page=3",
+              "status": 200,
+              "rows": 20
+            },
+            {
+              "url": "http://www.gags.gov.eg/Book/index/3?page=4",
+              "status": 200,
+              "rows": 12
+            }
+          ]
+        }
+      ],
+      "added": 0,
+      "total": 72,
+      "pending": null,
+      "archived": 6
+    }
+  ],
+  "finished_at": "2026-12-14T18:48:57.196Z"
+}

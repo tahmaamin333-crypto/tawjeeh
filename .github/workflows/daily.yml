@@ -1,0 +1,80 @@
+name: تحديث أبواب التوجيه المالي والإداري
+
+# يعمل مرة واحدة في بداية كل يوم (4 صباحاً UTC = 6 صباحاً بتوقيت القاهرة)
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      department:
+        description: 'معرّف باب واحد فقط لتشغيله منفرداً (اتركه فارغاً لتشغيل كل الأبواب)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tawjeeh-daily
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: تنزيل المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: فك أرشيف الموقع (مرة واحدة فقط)
+        run: |
+          if [ ! -d site/static ]; then
+            mkdir -p site
+            tar xzf automation/site.tar.gz -C site
+            echo "تم فك الأرشيف"
+          else
+            echo "الموقع موجود بالفعل"
+          fi
+
+      - name: جلب المستندات من المصادر الرسمية
+        env:
+          TAWJEEH_UA: 'TawjeehBot/1.0 (+https://github.com/${{ github.repository }}; daily update)'
+        run: node automation/collect.mjs ${{ github.event.inputs.department }}
+
+      - name: بناء الصفحات المنشورة
+        run: |
+          export SITE_BASE="/$(basename "$GITHUB_REPOSITORY")/"
+          node automation/render.mjs
+          node automation/build-content.mjs
+
+      - name: حفظ سجل المستندات في المستودع
+        run: |
+          git config user.name "tawjeeh-bot"
+          git config user.email "tawjeeh-bot@users.noreply.github.com"
+          git add data
+          if [ -d docs ]; then git add docs; fi
+          if git diff --staged --quiet; then
+            echo "لا تغيير في السجل"
+          else
+            git commit -m "تحديث سجل المستندات $(date -u +%F)"
+            git push
+          fi
+
+      - name: تجهيز ملفات النشر
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: النشر على GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4

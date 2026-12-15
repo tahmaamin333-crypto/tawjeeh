@@ -1,0 +1,46 @@
+name: إعداد المستودع (مرة واحدة)
+
+# شغّله مرة واحدة: يقرأ ملفات الحزمة المضغوطة من جذر المستودع (حزمة الكود وحزمة ملفات المكتبة)،
+# يفكها، يضع الملفات في أماكنها، ثم يحذف الحزم ونفسه.
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    if: ${{ !contains(github.event.head_commit.message || '', '[setup-done]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: فك الحزم وترتيب الملفات
+        run: |
+          set -e
+          found=0
+          for f in *.zip; do
+            [ -e "$f" ] || continue
+            found=1
+            d="/tmp/bundle_$(echo "$f" | tr -cd 'a-zA-Z0-9')"
+            mkdir -p "$d"
+            unzip -o "$f" -d "$d" >/dev/null
+            if [ -d "$d/tawjeeh-tools" ]; then cp -a "$d/tawjeeh-tools/." .; else cp -a "$d/." .; fi
+            echo "فُكّت: $f"
+          done
+          if [ "$found" = "0" ]; then echo "لا حزمة مضغوطة في جذر المستودع"; exit 0; fi
+          rm -f *.zip
+          rm -f .github/workflows/setup.yml
+          ls -a
+
+      - name: حفظ الملفات في المستودع
+        run: |
+          git config user.name "tawjeeh-bot"
+          git config user.email "tawjeeh-bot@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "لا تغيير"
+          else
+            git commit -m "إعداد أدوات الأبواب والمكتبة [setup-done]"
+            git push
+          fi

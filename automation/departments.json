@@ -1,0 +1,214 @@
+{
+  "site": {
+    "name": "التوجيه المالي والإداري",
+    "base_path": "/tawjeeh/",
+    "note": "اسم الموقع يُستخدم في عنوان كل صفحة وفي تعريف الزاحف. لا تغيّره إلا إذا تغيّر اسم الموقع."
+  },
+  "defaults": {
+    "user_agent": "TawjeehBot/1.0 (+https://github.com/OWNER/tawjeeh; daily update of tawjeeh financial guidance site)",
+    "delay_ms": 2500,
+    "timeout_ms": 25000,
+    "max_pages": 3,
+    "head_check_max": 5,
+    "respect_robots": true
+  },
+  "departments": [
+    {
+      "id": "director-office",
+      "name": "مكتب مدير التوجيه المالي والإداري",
+      "page": "departments/director-office",
+      "sources": [],
+      "pending": "لا يوجد مصدر عام محدد لهذا الباب. يحتاج أن يسمّي المستخدم الموقع الرسمي (مثل موقع المديرية) قبل تشغيله."
+    },
+    {
+      "id": "finance",
+      "name": "الشؤون المالية والحسابات",
+      "page": "departments/finance",
+      "sources": [
+        {
+          "adapter": "mof-releases",
+          "path": "circulars",
+          "label": "وزارة المالية — الكتب الدورية لقطاع الحسابات والمديريات المالية",
+          "max_detail_pages": 6
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "الموازنة والتخطيط المالي",
+      "page": "departments/budget",
+      "sources": [],
+      "pending": "مصدر مقترح بانتظار موافقة المستخدم: صفحة الموازنة العامة على موقع وزارة المالية. لم يُختبر بعد فلم يُشغّل."
+    },
+    {
+      "id": "expenses",
+      "name": "المصروفات والمستحقات",
+      "page": "departments/expenses",
+      "sources": [
+        {
+          "adapter": "mof-releases",
+          "path": "circulars",
+          "label": "وزارة المالية — كتب دورية (المرتبات والمستحقات والبدلات)",
+          "max_detail_pages": 6,
+          "keywords": ["مرتب", "مرتبات", "مستحق", "مستحقات", "مكافا", "مكافآت", "بدل", "صرف", "حوافز", "اجور", "أجور"]
+        }
+      ]
+    },
+    {
+      "id": "revenue",
+      "name": "الإيرادات والتحصيل",
+      "page": "departments/revenue",
+      "sources": [
+        {
+          "adapter": "gags-section",
+          "section": 2,
+          "label": "الهيئة العامة للخدمات الحكومية — المبيعات",
+          "max_pages": 2
+        }
+      ]
+    },
+    {
+      "id": "procurement",
+      "name": "المشتريات والتعاقدات",
+      "page": "departments/procurement",
+      "sources": [
+        {
+          "adapter": "gags-section",
+          "section": 1,
+          "label": "الهيئة العامة للخدمات الحكومية — المشتريات",
+          "max_pages": 3
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "name": "المخازن وإدارة الأصناف",
+      "page": "departments/stores",
+      "sources": [
+        {
+          "adapter": "gags-section",
+          "section": 3,
+          "label": "الهيئة العامة للخدمات الحكومية — المخازن",
+          "max_pages": 4
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "name": "الأصول الثابتة والعهد",
+      "page": "departments/assets",
+      "sources": [
+        {
+          "adapter": "gags-section",
+          "section": 4,
+          "label": "الهيئة العامة للخدمات الحكومية — السيارات والأصول",
+          "max_pages": 2
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "name": "الجرد والتسويات",
+      "page": "departments/inventory",
+      "sources": [
+        {
+          "adapter": "gags-section",
+          "section": 3,
+          "label": "الهيئة العامة للخدمات الحكومية — المخازن (الجرد والموجودات)",
+          "max_pages": 4,
+          "keywords": ["جرد", "تسوي", "موجودات", "فروق", "محضر", "محاضر", "راكد", "خردة", "كهنة"]
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "name": "الموارد البشرية وشؤون العاملين",
+      "page": "departments/hr",
+      "sources": [],
+      "pending": "موقع الجهاز المركزي للتنظيم والإدارة (cao.gov.eg) لا يستجيب من الشبكة الآن، فلم يُضف مصدر. يحتاج المستخدم تأكيد الموقع الصحيح لشؤون العاملين."
+    },
+    {
+      "id": "admin-affairs",
+      "name": "الشؤون الإدارية والخدمات",
+      "page": "departments/admin-affairs",
+      "sources": [],
+      "pending": "لا يوجد مصدر عام محدد. غالباً قرارات إدارية داخلية تحتاج رفعاً يدوياً من المستخدم."
+    },
+    {
+      "id": "internal-audit",
+      "name": "المراجعة والرقابة الداخلية",
+      "page": "departments/internal-audit",
+      "sources": [],
+      "pending": "لا يوجد مصدر عام محدد بعد. يحتاج تأكيد جهة النشر (الجهاز المركزي للمحاسبات أو الرقابة الإدارية) قبل التشغيل."
+    },
+    {
+      "id": "follow-up",
+      "name": "متابعة الملاحظات والتوصيات",
+      "page": "departments/follow-up",
+      "sources": [],
+      "pending": "باب داخلي بلا مصدر عام. يعتمد على رفع المستخدم للملاحظات."
+    },
+    {
+      "id": "instructions",
+      "name": "التعليمات والمنشورات والقرارات",
+      "page": "departments/instructions",
+      "sources": [
+        {
+          "adapter": "mof-releases",
+          "path": "circulars",
+          "label": "وزارة المالية — الكتب الدورية والمنشورات",
+          "max_detail_pages": 6
+        }
+      ]
+    },
+    {
+      "id": "guides",
+      "name": "الأدلة الإجرائية واللوائح والنماذج",
+      "page": "departments/guides",
+      "sources": [],
+      "pending": "مصدر مقترح: مكتبة وزارة المالية (الأدلة الإجرائية والنماذج). يحتاج اختبار الصفحة قبل التشغيل."
+    },
+    {
+      "id": "faq",
+      "name": "الأسئلة الشائعة والاستفسارات",
+      "page": "departments/faq",
+      "sources": [],
+      "pending": "باب داخلي بلا مصدر عام."
+    },
+    {
+      "id": "support",
+      "name": "طلبات الدعم والشكاوى والمقترحات",
+      "page": "departments/support",
+      "sources": [],
+      "pending": "باب داخلي بلا مصدر عام."
+    },
+    {
+      "id": "reports",
+      "name": "التقارير والإحصائيات ولوحات المؤشرات",
+      "page": "departments/reports",
+      "sources": [],
+      "pending": "باب داخلي بلا مصدر عام."
+    },
+    {
+      "id": "users-admin",
+      "name": "إدارة المستخدمين والأدوار والصلاحيات",
+      "page": "departments/users-admin",
+      "sources": [],
+      "pending": "باب داخلي بلا مصدر عام."
+    },
+    {
+      "id": "archive",
+      "name": "الأرشيف الإلكتروني والبحث في المستندات",
+      "page": "departments/archive",
+      "sources": [],
+      "pending": "الأرشيف يتغذى من مستندات الأبواب الأخرى، لا من زحف مستقل."
+    },
+    {
+      "id": "training",
+      "name": "التدريب والتوعية المالية والإدارية",
+      "page": "departments/training",
+      "sources": [],
+      "pending": "لا يوجد مصدر عام محدد بعد."
+    }
+  ]
+}
