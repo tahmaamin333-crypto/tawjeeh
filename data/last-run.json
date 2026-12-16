@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-15T17:28:07.438Z",
+  "started_at": "2026-12-16T14:58:42.975Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
@@ -17,8 +17,39 @@
         {
           "label": "وزارة المالية — الكتب الدورية لقطاع الحسابات والمديريات المالية",
           "adapter": "mof-releases",
+          "status": "error",
+          "error": "The operation was aborted due to timeout",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
+              "status": 200,
+              "detail_pages": 8
+            }
+          ]
+        }
+      ],
+      "added": 0,
+      "total": 89,
+      "pending": null,
+      "blocked": true
+    },
+    {
+      "id": "budget",
+      "name": "الموازنة والتخطيط المالي",
+      "sources": [],
+      "added": 0,
+      "total": 0,
+      "pending": "مصدر مقترح بانتظار موافقة المستخدم: صفحة الموازنة العامة على موقع وزارة المالية. لم يُختبر بعد فلم يُشغّل."
+    },
+    {
+      "id": "expenses",
+      "name": "المصروفات والمستحقات",
+      "sources": [
+        {
+          "label": "وزارة المالية — كتب دورية (المرتبات والمستحقات والبدلات)",
+          "adapter": "mof-releases",
           "status": "ok",
-          "fetched": 89,
+          "fetched": 9,
           "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
           "log": [
             {
@@ -60,71 +91,9 @@
         }
       ],
       "added": 0,
-      "total": 89,
-      "pending": null,
-      "archived": 6
-    },
-    {
-      "id": "budget",
-      "name": "الموازنة والتخطيط المالي",
-      "sources": [],
-      "added": 0,
-      "total": 0,
-      "pending": "مصدر مقترح بانتظار موافقة المستخدم: صفحة الموازنة العامة على موقع وزارة المالية. لم يُختبر بعد فلم يُشغّل."
-    },
-    {
-      "id": "expenses",
-      "name": "المصروفات والمستحقات",
-      "sources": [
-        {
-          "label": "وزارة المالية — كتب دورية (المرتبات والمستحقات والبدلات)",
-          "adapter": "mof-releases",
-          "status": "ok",
-          "fetched": 9,
-          "robots": "robots.txt غير موجود (403) — لا قيود معلنة",
-          "log": [
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
-              "status": 200,
-              "detail_pages": 8
-            },
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-65ae3689533a92000728dfd4",
-              "status": 200,
-              "rows": 14
-            },
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-63b52e867bcab8000872f59c",
-              "status": 200,
-              "rows": 15
-            },
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-61dbd357ffa484000a4a2a60",
-              "status": 200,
-              "rows": 15
-            },
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-6011580a804b06000713f41d",
-              "status": 200,
-              "rows": 15
-            },
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-6011580a804b06000713f41a",
-              "status": 200,
-              "rows": 15
-            },
-            {
-              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-60115802804b06000713f417",
-              "status": 200,
-              "rows": 15
-            }
-          ]
-        }
-      ],
-      "added": 9,
       "total": 9,
       "pending": null,
-      "archived": 6
+      "archived": 3
     },
     {
       "id": "revenue",
@@ -150,10 +119,10 @@
           ]
         }
       ],
-      "added": 3,
+      "added": 0,
       "total": 3,
       "pending": null,
-      "archived": 3
+      "archived": 0
     },
     {
       "id": "procurement",
@@ -164,7 +133,7 @@
           "adapter": "gags-section",
           "status": "ok",
           "fetched": 60,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
           "log": [
             {
               "url": "http://www.gags.gov.eg/Book/index/1",
@@ -184,7 +153,7 @@
           ]
         }
       ],
-      "added": 60,
+      "added": 0,
       "total": 60,
       "pending": null,
       "archived": 6
@@ -252,7 +221,7 @@
           ]
         }
       ],
-      "added": 40,
+      "added": 0,
       "total": 40,
       "pending": null,
       "archived": 6
@@ -291,7 +260,7 @@
           ]
         }
       ],
-      "added": 23,
+      "added": 0,
       "total": 23,
       "pending": null,
       "archived": 6
@@ -377,7 +346,7 @@
           ]
         }
       ],
-      "added": 89,
+      "added": 0,
       "total": 89,
       "pending": null,
       "archived": 6
@@ -439,5 +408,5 @@
       "pending": "لا يوجد مصدر عام محدد بعد."
     }
   ],
-  "finished_at": "2026-12-15T17:32:23.641Z"
+  "finished_at": "2026-12-16T15:02:31.871Z"
 }
