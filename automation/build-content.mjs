@@ -19,6 +19,7 @@ const schools = JSON.parse(fs.readFileSync(path.join(SRC, 'content/schools.json'
 const checklist = JSON.parse(fs.readFileSync(path.join(SRC, 'content/checklist.json'), 'utf8'));
 const memo = JSON.parse(fs.readFileSync(path.join(SRC, 'content/memo.json'), 'utf8'));
 const DEPTS = JSON.parse(fs.readFileSync(path.join(SRC, 'automation/departments.json'), 'utf8')).departments;
+const DRIVE = (() => { try { return JSON.parse(fs.readFileSync(path.join(SRC, 'content/drive-docs.json'), 'utf8')); } catch { return { items: [] }; } })();
 
 // ---------- template shell ----------
 const shell = fs.readFileSync(path.join(TPL, 'departments/stores/index.html'), 'utf8');
@@ -230,6 +231,7 @@ function libraryList(records) {
     <li><strong>تاريخ غير محدد</strong>: لم يثبت التاريخ من المستند نفسه. و«السريان: غير متحقق» تعني أن الموقع لا يشهد بأن النسخة سارية.</li>
   </ul>
 </div>
+${DRIVE.items.length ? `<div class="alert info small" style="margin:0 0 1rem"><strong>مستندات ونماذج من الإدارة:</strong> ${ar(DRIVE.items.length)} ملفاً من درايف الإدارة (قرارات وقوانين وكتب دورية ونماذج) متاح للجميع — <a href="${BASE}documents/drive/">افتح القائمة</a>.</div>` : ''}
 ${libraryList(library.records)}
 `;
   write('documents/index.html', page({ title: 'المكتبة', body }));
@@ -242,6 +244,26 @@ for (const [g, kinds] of Object.entries(KIND_GROUPS)) {
 ${recs.length ? libraryList(recs) : '<p class="muted">لا يوجد سجل منشور من هذا النوع.</p>'}
 <p class="small muted">هذه الصفحة جزء من <a href="${BASE}documents/">المكتبة</a>.</p>`;
   write(`documents/${g}/index.html`, page({ title: titles[g], body }));
+}
+
+// ---------- Drive documents ----------
+if (DRIVE.items.length) {
+  const groups = {};
+  for (const it of DRIVE.items) {
+    const k = it.catName || 'مستندات';
+    (groups[k] = groups[k] || []).push(it);
+  }
+  const blocks = Object.keys(groups).map((k) => `<h2>${esc(k)} (${ar(groups[k].length)})</h2>
+<div class="grid cols-2">${groups[k].map((it) => `<div class="card" style="margin:0 0 .6rem">
+  <h3 class="mt-0" style="margin:0 0 .3rem"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+  <p class="small muted" style="margin:0">${esc(it.catName || '')}${it.date ? ' · ' + esc(it.date) : ''} · <a href="${esc(it.url)}" target="_blank" rel="noopener">فتح PDF من درايف</a></p>
+</div>`).join('\n')}</div>`).join('\n');
+  const body = `<h1>مستندات ونماذج من الإدارة</h1>
+<p class="muted">${ar(DRIVE.items.length)} ملفاً من درايف إدارة العياط التعليمية: قرارات وقوانين وكتب دورية ونماذج. كل ملف بلينك عام يفتح من غير تسجيل دخول، والملفات نفسها على درايف مش على الموقع.</p>
+<div class="alert info small">المصدر: ${esc(DRIVE.source || 'درايف الإدارة')} · آخر تحديث ${esc((DRIVE.updated || '').slice(0, 10))}. القائمة بتتحدّث من ملف <code>content/drive-docs.json</code> ومش بتتمسح مع التحديث اليومي.</div>
+${blocks}
+<p class="small muted">ارجع إلى <a href="${BASE}documents/">المكتبة</a>.</p>`;
+  write('documents/drive/index.html', page({ title: 'مستندات ونماذج من الإدارة', body }));
 }
 
 // ---------- record pages ----------
@@ -639,3 +661,4 @@ function walk(dir) {
 walk(OUT);
 console.log('NAME AUDIT HITS:', hits.length ? hits.join('\n') : 'none');
 console.log('pages written:', written.length);
+
