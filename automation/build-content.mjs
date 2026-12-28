@@ -662,3 +662,22 @@ walk(OUT);
 console.log('NAME AUDIT HITS:', hits.length ? hits.join('\n') : 'none');
 console.log('pages written:', written.length);
 
+// ---------- visitor counter (عداد الزوار) ----------
+const COUNTER_SNIP = '<script src="https://tahmaamin333-crypto.github.io/site-counter/c.js" data-site="توجيه" defer></script>';
+let counterPages = 0;
+function addCounter(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) addCounter(p);
+    else if (e.name.toLowerCase().endsWith('.html')) {
+      let s = fs.readFileSync(p, 'utf8');
+      if (s.includes('site-counter/c.js')) continue;
+      const i = s.toLowerCase().lastIndexOf('</body>');
+      s = i === -1 ? s + '\n' + COUNTER_SNIP + '\n' : s.slice(0, i) + COUNTER_SNIP + '\n' + s.slice(i);
+      fs.writeFileSync(p, s, 'utf8');
+      counterPages++;
+    }
+  }
+}
+try { addCounter(OUT); } catch (e) { console.log('counter skipped:', e.message); }
+console.log('counter pages:', counterPages);
