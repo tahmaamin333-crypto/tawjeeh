@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-27T10:49:19.398Z",
+  "started_at": "2026-12-28T12:40:51.815Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
@@ -380,7 +380,7 @@
       "added": 0,
       "total": 89,
       "pending": null,
-      "archived": 2
+      "archived": 0
     },
     {
       "id": "guides",
@@ -439,5 +439,5 @@
       "pending": "لا يوجد مصدر عام محدد بعد."
     }
   ],
-  "finished_at": "2026-12-27T10:52:21.391Z"
+  "finished_at": "2026-12-28T12:43:56.440Z"
 }
