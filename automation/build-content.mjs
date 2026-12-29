@@ -11,6 +11,13 @@ const TODAY = '2026-12-15';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ar = (n) => new Intl.NumberFormat('ar-EG').format(Number(n || 0));
+// تاريخ مقروء بالعربية بدل صيغة ISO الخام
+const arDate = (iso) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  return new Intl.DateTimeFormat('ar-EG', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Africa/Cairo' }).format(d);
+};
 
 // ---------- load content ----------
 const library = JSON.parse(fs.readFileSync(path.join(SRC, 'content/library.json'), 'utf8'));
@@ -569,7 +576,7 @@ function docsBlock(dept) {
   }).join('');
   return `<section class="card mt-1" id="daily-docs">
   <h2 class="mt-0">المستندات المنشورة</h2>
-  <p class="small muted">يُحدَّث هذا الجدول تلقائياً كل يوم من المصادر الرسمية: ${esc(srcs.join(' — ') || 'لا مصدر')}. آخر تحديث: ${esc(last || '')}. العدد: ${ar(docs.length)} مستند${withFile.length ? ` (منها ${ar(withFile.length)} بملف)` : ''}.</p>
+  <p class="small muted">يُحدَّث هذا الجدول تلقائياً كل يوم من المصادر الرسمية: ${esc(srcs.join(' — ') || 'لا مصدر')}. آخر تحديث: ${esc(arDate(last))}. العدد: ${ar(docs.length)} مستند${withFile.length ? ` (منها ${ar(withFile.length)} بملف)` : ''}.</p>
   <p class="small muted">${newToday ? `جديد اليوم: ${ar(newToday)} مستند.` : 'لا جديد اليوم: المصادر الرسمية لم تنشر مستنداً جديداً منذ آخر تشغيل.'}${lastNew ? ` آخر مستند أُضيف إلى السجل: ${esc(lastNew)}.` : ''}</p>
   ${srcRows ? `<ul class="small muted" style="margin:0 0 .6rem;padding-inline-start:1.1rem">${srcRows}</ul>` : ''}
   <p class="small muted">كل صف مقتبس حرفياً من الصفحة الرسمية، والرابط يفتح الملف على موقع الجهة نفسها. ما لم يُذكر له تاريخ يومي مكتوب معه أنه سنة إصدار فقط، وما لا تاريخ له «تاريخ غير محدد». لا يضيف النظام أي رقم أو حكم من عنده.</p>
@@ -618,7 +625,7 @@ for (const rel of ['glossary/index.html', 'calculators/index.html', 'supervision
     }
     const okSrc = (data.sources || []).filter((x) => x.status === 'ok').length;
     const badSrc = (data.sources || []).length - okSrc;
-    return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — ${ar(n)} مستنداً · <span class="small muted">${ar(okSrc)} مصدر يعمل${badSrc ? ` · ${ar(badSrc)} مصدر لم يستجب` : ''} · آخر تحديث ${esc(data.last_run || data.generated_at || '')}</span></li>`;
+    return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — ${ar(n)} مستنداً · <span class="small muted">${ar(okSrc)} مصدر يعمل${badSrc ? ` · ${ar(badSrc)} مصدر لم يستجب` : ''} · آخر تحديث ${esc(arDate(data.last_run || data.generated_at))}</span></li>`;
   }).join('\n');
   const body = `<h1>ما الجديد اليوم</h1>
 <p class="small muted">كل باب يُحدَّث من مصدره الرسمي مرة كل يوم. هذا ملخص حالة كل باب، والتفاصيل في صفحته.</p>
