@@ -1,14 +1,83 @@
 {
-  "started_at": "2026-12-29T11:50:44.648Z",
+  "started_at": "2026-12-29T23:47:27.645Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
       "id": "director-office",
       "name": "مكتب مدير التوجيه المالي والإداري",
-      "sources": [],
-      "added": 0,
-      "total": 0,
-      "pending": "لا يوجد مصدر عام محدد لهذا الباب. يحتاج أن يسمّي المستخدم الموقع الرسمي (مثل موقع المديرية) قبل تشغيله."
+      "sources": [
+        {
+          "label": "مديرية التربية والتعليم بالجيزة — بوابة الخدمات والتعليمات",
+          "adapter": "page",
+          "type": "صفحات خدمات وتعليمات",
+          "url": "https://www.gizaedu.net/Statement , https://www.gizaedu.net/Tazlomat , https://pre.gizaedu.net/ , https://pre.gizaedu.net/tran.html , https://pre.gizaedu.net/nat.html , https://pre.gizaedu.net/kg.html , http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
+          "status": "ok",
+          "fetched": 0,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://www.gizaedu.net/Statement",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://www.gizaedu.net/Tazlomat",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/tran.html",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/nat.html",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/kg.html",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
+              "status": 200,
+              "rows": 0
+            }
+          ]
+        },
+        {
+          "label": "محافظة الجيزة — قرارات المحافظ (قرارات عامة)",
+          "adapter": "page",
+          "type": "قرارات إدارية",
+          "url": "http://www.giza.gov.eg/Goffice/orders/General%20.aspx",
+          "status": "ok",
+          "fetched": 16,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "http://www.giza.gov.eg/Goffice/orders/General%20.aspx",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "http://www.giza.gov.eg/Goffice/orders/General%20.aspx",
+              "entries": 16
+            }
+          ]
+        }
+      ],
+      "added": 16,
+      "total": 16,
+      "pending": "لا يوجد للمكتب موقع مستقل. أقرب مصدرين رسميين: بوابة مديرية التربية والتعليم بالجيزة (خدمات وتعليمات) وقرارات محافظ الجيزة. البوابة لا تنشر ملفات مستندات، و«نشرات وقرارات» في قائمتها رابط ميت (/Blog يرد 500)، فما يُسحب منها اليوم صفحات تعليمات فقط، وأي ملف تنشره يُلتقط تلقائياً.",
+      "coverage": "partial",
+      "archived": 0
     },
     {
       "id": "finance",
@@ -17,37 +86,189 @@
         {
           "label": "وزارة المالية — الكتب الدورية لقطاع الحسابات والمديريات المالية",
           "adapter": "mof-releases",
-          "status": "error",
-          "error": "The operation was aborted due to timeout",
+          "type": "كتب دورية",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
+          "status": "ok",
+          "fetched": 89,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
               "status": 200,
               "detail_pages": 8
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-65ae3689533a92000728dfd4",
+              "status": 200,
+              "rows": 14
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-63b52e867bcab8000872f59c",
+              "status": 200,
+              "rows": 15
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-61dbd357ffa484000a4a2a60",
+              "status": 200,
+              "rows": 15
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-6011580a804b06000713f41d",
+              "status": 200,
+              "rows": 15
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-6011580a804b06000713f41a",
+              "status": 200,
+              "rows": 15
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-60115802804b06000713f417",
+              "status": 200,
+              "rows": 15
+            }
+          ]
+        },
+        {
+          "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+          "adapter": "mof-releases",
+          "type": "منشورات عامة وتعليمات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+          "status": "ok",
+          "fetched": 44,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+              "status": 200,
+              "detail_pages": 9
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
+              "status": 200,
+              "rows": 2
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-671a17cb63001600085506f0",
+              "status": 200,
+              "rows": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-63bfacdb06a86f0007760d70",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-61f1373f700396000aeccc2f",
+              "status": 200,
+              "rows": 8
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-60167fc9804b06000713f461",
+              "status": 200,
+              "rows": 14
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-5ff5d6445e96e10007cedfff",
+              "status": 200,
+              "rows": 1
             }
           ]
         }
       ],
-      "added": 0,
-      "total": 89,
+      "added": 44,
+      "total": 133,
       "pending": null,
-      "blocked": true
+      "coverage": "covered",
+      "archived": 3
     },
     {
       "id": "budget",
       "name": "الموازنة والتخطيط المالي",
-      "sources": [],
-      "added": 0,
-      "total": 0,
-      "pending": "مصدر مقترح بانتظار موافقة المستخدم: صفحة الموازنة العامة على موقع وزارة المالية. لم يُختبر بعد فلم يُشغّل."
+      "sources": [
+        {
+          "label": "وزارة المالية — منشورات أخرى (إعلانات، أدلة، منشور إعداد الموازنة)",
+          "adapter": "mof-releases",
+          "type": "منشورات وإعلانات وأدلة",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+          "status": "ok",
+          "fetched": 1,
+          "robots": "robots.txt غير موجود (403) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+              "status": 200,
+              "detail_pages": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-69352b926e475e0008ee5162",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-68266d4c543c1600089970c1",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-680a3cb73a123600081f145f",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-67695b98c8cc8e000726c30d",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-6764022e01817f00083eabe8",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-67602c32786eae00082e2ff4",
+              "status": 200,
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "label": "وزارة التخطيط — دليل إعداد الخطة والتقرير السنوي للوزارة",
+          "adapter": "page",
+          "type": "أدلة وتقارير تخطيط",
+          "url": "https://mped.gov.eg/DynamicPage?id=127 , https://mped.gov.eg/DynamicPage?id=121",
+          "status": "ok",
+          "fetched": 3,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mped.gov.eg/DynamicPage?id=127",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mped.gov.eg/DynamicPage?id=121",
+              "status": 200,
+              "rows": 2
+            }
+          ]
+        }
+      ],
+      "added": 4,
+      "total": 4,
+      "pending": null,
+      "coverage": "covered",
+      "archived": 3
     },
     {
       "id": "expenses",
       "name": "المصروفات والمستحقات",
       "sources": [
         {
-          "label": "وزارة المالية — كتب دورية (المرتبات والمستحقات والبدلات)",
+          "label": "وزارة المالية — الكتب الدورية لقطاع الحسابات والمديريات المالية",
           "adapter": "mof-releases",
+          "type": "كتب دورية",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
           "status": "ok",
           "fetched": 9,
           "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
@@ -88,12 +309,59 @@
               "rows": 15
             }
           ]
+        },
+        {
+          "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+          "adapter": "mof-releases",
+          "type": "منشورات عامة وتعليمات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+          "status": "ok",
+          "fetched": 2,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+              "status": 200,
+              "detail_pages": 9
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
+              "status": 200,
+              "rows": 2
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-671a17cb63001600085506f0",
+              "status": 200,
+              "rows": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-63bfacdb06a86f0007760d70",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-61f1373f700396000aeccc2f",
+              "status": 200,
+              "rows": 8
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-60167fc9804b06000713f461",
+              "status": 200,
+              "rows": 14
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-5ff5d6445e96e10007cedfff",
+              "status": 200,
+              "rows": 1
+            }
+          ]
         }
       ],
-      "added": 0,
-      "total": 9,
-      "pending": null,
-      "archived": 0
+      "added": 4,
+      "total": 13,
+      "pending": "المصدران يعملان، لكن كثيراً من الكتب الدورية عنوانه مجرد «كتاب دورى رقم … لسنة …» بلا موضوع، فالبحث بالكلمات يفوّت ما لا يذكر موضوعه في العنوان. المعروض هنا هو ما يصرّح عنوانه بالموضوع فقط.",
+      "coverage": "partial",
+      "archived": 3
     },
     {
       "id": "revenue",
@@ -102,6 +370,8 @@
         {
           "label": "الهيئة العامة للخدمات الحكومية — المبيعات",
           "adapter": "gags-section",
+          "type": "مبيعات وموارد",
+          "url": "http://www.gags.gov.eg/Book/index/2",
           "status": "ok",
           "fetched": 3,
           "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
@@ -117,12 +387,59 @@
               "rows": 0
             }
           ]
+        },
+        {
+          "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+          "adapter": "mof-releases",
+          "type": "منشورات عامة وتعليمات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+          "status": "ok",
+          "fetched": 1,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+              "status": 200,
+              "detail_pages": 9
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
+              "status": 200,
+              "rows": 2
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-671a17cb63001600085506f0",
+              "status": 200,
+              "rows": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-63bfacdb06a86f0007760d70",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-61f1373f700396000aeccc2f",
+              "status": 200,
+              "rows": 8
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-60167fc9804b06000713f461",
+              "status": 200,
+              "rows": 14
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-5ff5d6445e96e10007cedfff",
+              "status": 200,
+              "rows": 1
+            }
+          ]
         }
       ],
-      "added": 0,
-      "total": 3,
-      "pending": null,
-      "archived": 0
+      "added": 1,
+      "total": 4,
+      "pending": "الهيئة العامة للخدمات الحكومية تنشر في قسم المبيعات عدداً محدوداً من المستندات (٣ مستندات). مصدر الوزارة يضيف ما يصرّح عنوانه بالتحصيل أو الإيرادات فقط.",
+      "coverage": "partial",
+      "archived": 1
     },
     {
       "id": "procurement",
@@ -131,6 +448,8 @@
         {
           "label": "الهيئة العامة للخدمات الحكومية — المشتريات",
           "adapter": "gags-section",
+          "type": "مشتريات ومناقصات",
+          "url": "http://www.gags.gov.eg/Book/index/1",
           "status": "ok",
           "fetched": 60,
           "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
@@ -151,12 +470,44 @@
               "rows": 20
             }
           ]
+        },
+        {
+          "label": "وزارة المالية — نتائج تعاقدات الكيانات الاقتصادية",
+          "adapter": "mof-releases",
+          "type": "بيانات تعاقدات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
+          "status": "ok",
+          "fetched": 26,
+          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
+              "status": 200,
+              "detail_pages": 3
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts/release-697f2601b55972000845695d",
+              "status": 200,
+              "rows": 11
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts/release-679f81ffa558060008e1e1f2",
+              "status": 200,
+              "rows": 11
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts/release-66fad5f0e17ffc0008c4b170",
+              "status": 200,
+              "rows": 4
+            }
+          ]
         }
       ],
-      "added": 0,
-      "total": 60,
+      "added": 26,
+      "total": 86,
       "pending": null,
-      "archived": 0
+      "coverage": "covered",
+      "archived": 3
     },
     {
       "id": "stores",
@@ -165,6 +516,8 @@
         {
           "label": "الهيئة العامة للخدمات الحكومية — المخازن",
           "adapter": "gags-section",
+          "type": "مخازن وأصناف",
+          "url": "http://www.gags.gov.eg/Book/index/3",
           "status": "ok",
           "fetched": 72,
           "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
@@ -195,6 +548,7 @@
       "added": 0,
       "total": 72,
       "pending": null,
+      "coverage": "covered",
       "archived": 0
     },
     {
@@ -204,6 +558,8 @@
         {
           "label": "الهيئة العامة للخدمات الحكومية — السيارات والأصول",
           "adapter": "gags-section",
+          "type": "أصول وعهد",
+          "url": "http://www.gags.gov.eg/Book/index/4",
           "status": "ok",
           "fetched": 40,
           "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
@@ -224,6 +580,7 @@
       "added": 0,
       "total": 40,
       "pending": null,
+      "coverage": "covered",
       "archived": 0
     },
     {
@@ -233,6 +590,8 @@
         {
           "label": "الهيئة العامة للخدمات الحكومية — المخازن (الجرد والموجودات)",
           "adapter": "gags-section",
+          "type": "جرد وتسويات",
+          "url": "http://www.gags.gov.eg/Book/index/3",
           "status": "ok",
           "fetched": 23,
           "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
@@ -262,7 +621,8 @@
       ],
       "added": 0,
       "total": 23,
-      "pending": null,
+      "pending": "يعتمد على قسم المخازن نفسه مع تصفية بعناوين الجرد والتسويات، فالمعروض أقل من إجمالي القسم.",
+      "coverage": "partial",
       "archived": 0
     },
     {
@@ -271,23 +631,116 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "موقع الجهاز المركزي للتنظيم والإدارة (cao.gov.eg) لا يستجيب من الشبكة الآن، فلم يُضف مصدر. يحتاج المستخدم تأكيد الموقع الصحيح لشؤون العاملين."
+      "pending": "الجهاز المركزي للتنظيم والإدارة (caoa.gov.eg) لا يستجيب: انتهاء مهلة الاتصال من خارج مصر في ٣٠ ديسمبر ٢٠٢٦. ولا يوجد مصدر عام بديل ينشر لوائح الخدمة المدنية وشؤون العاملين. المطلوب: نسخة من قانون الخدمة المدنية ٨١ لسنة ٢٠١٦ ولائحته تُرفع يدوياً، أو تشغيل السحب من شبكة حكومية تصل إلى موقع الجهاز. بوابة المديرية تنشر خدمة طلبات الانتداب (pre.gizaedu.net) وهي خدمة تفاعلية لا مستند، فلا تُحتسب مصدراً.",
+      "coverage": "no_public_source"
     },
     {
       "id": "admin-affairs",
       "name": "الشؤون الإدارية والخدمات",
-      "sources": [],
+      "sources": [
+        {
+          "label": "مديرية التربية والتعليم بالجيزة — بوابة الخدمات والتعليمات",
+          "adapter": "page",
+          "type": "صفحات خدمات وتعليمات",
+          "url": "https://www.gizaedu.net/Statement , https://www.gizaedu.net/Tazlomat , https://pre.gizaedu.net/ , https://pre.gizaedu.net/tran.html , https://pre.gizaedu.net/nat.html , https://pre.gizaedu.net/kg.html , http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
+          "status": "ok",
+          "fetched": 0,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://www.gizaedu.net/Statement",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://www.gizaedu.net/Tazlomat",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/tran.html",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/nat.html",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "https://pre.gizaedu.net/kg.html",
+              "status": 200,
+              "rows": 0
+            },
+            {
+              "url": "http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
+              "status": 200,
+              "rows": 0
+            }
+          ]
+        }
+      ],
       "added": 0,
       "total": 0,
-      "pending": "لا يوجد مصدر عام محدد. غالباً قرارات إدارية داخلية تحتاج رفعاً يدوياً من المستخدم."
+      "pending": "قرارات الشؤون الإدارية الداخلية لا تُنشر. المصدر المتاح هو بوابة المديرية: صفحات تعليمات التحويلات والانتداب ورياض الأطفال — تعليمات لا مستندات. أي ملف يُضاف على البوابة يُلتقط تلقائياً.",
+      "coverage": "partial"
     },
     {
       "id": "internal-audit",
       "name": "المراجعة والرقابة الداخلية",
-      "sources": [],
-      "added": 0,
-      "total": 0,
-      "pending": "لا يوجد مصدر عام محدد بعد. يحتاج تأكيد جهة النشر (الجهاز المركزي للمحاسبات أو الرقابة الإدارية) قبل التشغيل."
+      "sources": [
+        {
+          "label": "وزارة المالية — مراجعات وتمثيل الهيئة في الجهات الإدارية",
+          "adapter": "mof-releases",
+          "type": "بيانات مراجعة شهرية",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
+          "status": "ok",
+          "fetched": 49,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
+              "status": 200,
+              "detail_pages": 5
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-697f25836b2651000804f443",
+              "status": 200,
+              "rows": 10
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-679f7fd4a558060008e1e1ee",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-65cb4d46cc06b800073a6654",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-640dd22159d0400008b23b0a",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-63c7c93cda18f00008e2fad8",
+              "status": 200,
+              "rows": 3
+            }
+          ]
+        }
+      ],
+      "added": 49,
+      "total": 49,
+      "pending": "الجهاز المركزي للمحاسبات (asa.gov.eg) وهيئة الرقابة الإدارية (aca.gov.eg) متاحان فعلاً لكن شهادتَي TLS ناقصتا السلسلة، فيرفضهما السحب الآلي دون تعطيل التحقق من الشهادة — وهو ما لم نفعله. البديل الحالي: بيانات مراجعات وزارة المالية للجهات الإدارية.",
+      "coverage": "partial",
+      "archived": 3
     },
     {
       "id": "follow-up",
@@ -295,15 +748,18 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "باب داخلي بلا مصدر عام. يعتمد على رفع المستخدم للملاحظات."
+      "pending": "باب داخلي: الملاحظات والتوصيات لا تُنشر علناً. يتغذى من رفع المستخدم.",
+      "coverage": "no_public_source"
     },
     {
       "id": "instructions",
       "name": "التعليمات والمنشورات والقرارات",
       "sources": [
         {
-          "label": "وزارة المالية — الكتب الدورية والمنشورات",
+          "label": "وزارة المالية — الكتب الدورية لقطاع الحسابات والمديريات المالية",
           "adapter": "mof-releases",
+          "type": "كتب دورية",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
           "status": "ok",
           "fetched": 89,
           "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
@@ -344,20 +800,208 @@
               "rows": 15
             }
           ]
+        },
+        {
+          "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+          "adapter": "mof-releases",
+          "type": "منشورات عامة وتعليمات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+          "status": "ok",
+          "fetched": 44,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+              "status": 200,
+              "detail_pages": 9
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
+              "status": 200,
+              "rows": 2
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-671a17cb63001600085506f0",
+              "status": 200,
+              "rows": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-63bfacdb06a86f0007760d70",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-61f1373f700396000aeccc2f",
+              "status": 200,
+              "rows": 8
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-60167fc9804b06000713f461",
+              "status": 200,
+              "rows": 14
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-5ff5d6445e96e10007cedfff",
+              "status": 200,
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "label": "وزارة المالية — منشورات أخرى (إعلانات، أدلة، منشور إعداد الموازنة)",
+          "adapter": "mof-releases",
+          "type": "منشورات وإعلانات وأدلة",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+          "status": "ok",
+          "fetched": 6,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+              "status": 200,
+              "detail_pages": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-69352b926e475e0008ee5162",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-68266d4c543c1600089970c1",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-680a3cb73a123600081f145f",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-67695b98c8cc8e000726c30d",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-6764022e01817f00083eabe8",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-67602c32786eae00082e2ff4",
+              "status": 200,
+              "rows": 1
+            }
+          ]
         }
       ],
-      "added": 0,
-      "total": 89,
+      "added": 50,
+      "total": 139,
       "pending": null,
-      "archived": 0
+      "coverage": "covered",
+      "archived": 3
     },
     {
       "id": "guides",
       "name": "الأدلة الإجرائية واللوائح والنماذج",
-      "sources": [],
-      "added": 0,
-      "total": 0,
-      "pending": "مصدر مقترح: مكتبة وزارة المالية (الأدلة الإجرائية والنماذج). يحتاج اختبار الصفحة قبل التشغيل."
+      "sources": [
+        {
+          "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+          "adapter": "mof-releases",
+          "type": "منشورات عامة وتعليمات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+          "status": "ok",
+          "fetched": 1,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+              "status": 200,
+              "detail_pages": 9
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
+              "status": 200,
+              "rows": 2
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-671a17cb63001600085506f0",
+              "status": 200,
+              "rows": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-63bfacdb06a86f0007760d70",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-61f1373f700396000aeccc2f",
+              "status": 200,
+              "rows": 8
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-60167fc9804b06000713f461",
+              "status": 200,
+              "rows": 14
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-5ff5d6445e96e10007cedfff",
+              "status": 200,
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "label": "وزارة المالية — منشورات أخرى (إعلانات، أدلة، منشور إعداد الموازنة)",
+          "adapter": "mof-releases",
+          "type": "منشورات وإعلانات وأدلة",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+          "status": "ok",
+          "fetched": 1,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+              "status": 200,
+              "detail_pages": 7
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-69352b926e475e0008ee5162",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-68266d4c543c1600089970c1",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-680a3cb73a123600081f145f",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-67695b98c8cc8e000726c30d",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-6764022e01817f00083eabe8",
+              "status": 200,
+              "rows": 1
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-67602c32786eae00082e2ff4",
+              "status": 200,
+              "rows": 1
+            }
+          ]
+        }
+      ],
+      "added": 2,
+      "total": 2,
+      "pending": "الأدلة الإجرائية تُسحب من منشورات الوزارة بالكلمات الدالة (دليل، إجراءات، نماذج، تعريفات). لا يوجد على أي موقع رسمي متاح مكتبة نماذج مستقلة قابلة للسحب.",
+      "coverage": "partial",
+      "archived": 1
     },
     {
       "id": "faq",
@@ -365,7 +1009,8 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "باب داخلي بلا مصدر عام."
+      "pending": "باب داخلي: بنك الأسئلة يُبنى من أسئلة الإدارات والمدارس، ولا ينشره أي موقع رسمي.",
+      "coverage": "no_public_source"
     },
     {
       "id": "support",
@@ -373,15 +1018,112 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "باب داخلي بلا مصدر عام."
+      "pending": "باب داخلي. الأدلة المنشورة عن الشكاوى (مثل دليل مكتب شكاوى التعاقدات العمومية) تظهر في باب الأدلة الإجرائية، أما الطلبات نفسها فلا تُنشر.",
+      "coverage": "no_public_source"
     },
     {
       "id": "reports",
       "name": "التقارير والإحصائيات ولوحات المؤشرات",
-      "sources": [],
-      "added": 0,
-      "total": 0,
-      "pending": "باب داخلي بلا مصدر عام."
+      "sources": [
+        {
+          "label": "وزارة المالية — مراجعات وتمثيل الهيئة في الجهات الإدارية",
+          "adapter": "mof-releases",
+          "type": "بيانات مراجعة شهرية",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
+          "status": "ok",
+          "fetched": 49,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
+              "status": 200,
+              "detail_pages": 5
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-697f25836b2651000804f443",
+              "status": 200,
+              "rows": 10
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-679f7fd4a558060008e1e1ee",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-65cb4d46cc06b800073a6654",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-640dd22159d0400008b23b0a",
+              "status": 200,
+              "rows": 12
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews/release-63c7c93cda18f00008e2fad8",
+              "status": 200,
+              "rows": 3
+            }
+          ]
+        },
+        {
+          "label": "وزارة المالية — نتائج تعاقدات الكيانات الاقتصادية",
+          "adapter": "mof-releases",
+          "type": "بيانات تعاقدات",
+          "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
+          "status": "ok",
+          "fetched": 26,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
+              "status": 200,
+              "detail_pages": 3
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts/release-697f2601b55972000845695d",
+              "status": 200,
+              "rows": 11
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts/release-679f81ffa558060008e1e1f2",
+              "status": 200,
+              "rows": 11
+            },
+            {
+              "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts/release-66fad5f0e17ffc0008c4b170",
+              "status": 200,
+              "rows": 4
+            }
+          ]
+        },
+        {
+          "label": "وزارة التخطيط — تقارير متابعة الأداء الاقتصادي والاجتماعي",
+          "adapter": "page",
+          "type": "تقارير دورية",
+          "url": "https://mped.gov.eg/DynamicPage?id=94 , https://mped.gov.eg/DynamicPage?id=121",
+          "status": "ok",
+          "fetched": 7,
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://mped.gov.eg/DynamicPage?id=94",
+              "status": 200,
+              "rows": 5
+            },
+            {
+              "url": "https://mped.gov.eg/DynamicPage?id=121",
+              "status": 200,
+              "rows": 2
+            }
+          ]
+        }
+      ],
+      "added": 82,
+      "total": 82,
+      "pending": null,
+      "coverage": "covered",
+      "archived": 3
     },
     {
       "id": "users-admin",
@@ -389,7 +1131,8 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "باب داخلي بلا مصدر عام."
+      "pending": "باب تشغيلي داخلي على المنظومة نفسها، لا يصدر عنه مستند عام.",
+      "coverage": "no_public_source"
     },
     {
       "id": "archive",
@@ -397,7 +1140,8 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "الأرشيف يتغذى من مستندات الأبواب الأخرى، لا من زحف مستقل."
+      "pending": "الأرشيف لا يُزحف مستقلاً: يتغذى من مستندات الأبواب الأخرى. لا مصدر خارجي له.",
+      "coverage": "no_public_source"
     },
     {
       "id": "training",
@@ -405,8 +1149,9 @@
       "sources": [],
       "added": 0,
       "total": 0,
-      "pending": "لا يوجد مصدر عام محدد بعد."
+      "pending": "لم نجد جهة رسمية تنشر مواد تدريبية مالية وإدارية بصيغة قابلة للسحب. الأكاديمية المهنية للمعلمين ومراكز تدريب الوزارة لم يعطِ أي منها صفحة مستندات تعمل آلياً. المطلوب: تحديد الجهة التدريبية الرسمية التابعة للمديرية.",
+      "coverage": "no_public_source"
     }
   ],
-  "finished_at": "2026-12-29T11:53:09.807Z"
+  "finished_at": "2026-12-29T23:53:03.148Z"
 }

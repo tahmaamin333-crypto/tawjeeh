@@ -1,0 +1,88 @@
+{
+  "department": {
+    "id": "guides",
+    "name": "الأدلة الإجرائية واللوائح والنماذج",
+    "page": "departments/guides"
+  },
+  "site": "التوجيه المالي والإداري",
+  "generated_at": "2026-12-29T23:52:43.320Z",
+  "last_run": "2026-12-29T23:52:43.320Z",
+  "sources": [
+    {
+      "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+      "adapter": "mof-releases",
+      "type": "منشورات عامة وتعليمات",
+      "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
+      "status": "ok",
+      "fetched": 1,
+      "robots": "robots.txt غير موجود (400) — لا قيود معلنة"
+    },
+    {
+      "label": "وزارة المالية — منشورات أخرى (إعلانات، أدلة، منشور إعداد الموازنة)",
+      "adapter": "mof-releases",
+      "type": "منشورات وإعلانات وأدلة",
+      "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
+      "status": "ok",
+      "fetched": 1,
+      "robots": "robots.txt غير موجود (400) — لا قيود معلنة"
+    }
+  ],
+  "pending": "الأدلة الإجرائية تُسحب من منشورات الوزارة بالكلمات الدالة (دليل، إجراءات، نماذج، تعريفات). لا يوجد على أي موقع رسمي متاح مكتبة نماذج مستقلة قابلة للسحب.",
+  "coverage": "partial",
+  "counts": {
+    "total": 2,
+    "with_file": 2
+  },
+  "documents": [
+    {
+      "id": "0ae7617ae91644db",
+      "title": "منشورات الاجراءات والتعليمات والتعريفات والاتفاقيات والمنشأ مصلحة الجمارك",
+      "number": "",
+      "year": "2026",
+      "type": "مستند",
+      "date_iso": "2026-11-24",
+      "date_precision": "day",
+      "date_source": "تاريخ الصفحة الرسمية",
+      "size": "36 MB",
+      "file_url": "https://media.mof.gov.eg/mof-prd/mnshwrat_alajraeat_waltelymat_walteryfat_walatfaqyat_walmnsha_mslht_aljmark_803ab216d6.pdf",
+      "has_file": true,
+      "link_kind": "stable",
+      "source_name": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+      "source_url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
+      "verified": true,
+      "verification_note": "مقتبس حرفياً من صفحة رسمية؛ الرابط الرسمي مذكور معه",
+      "last_seen": "2026-12-29T23:52:29.828Z",
+      "first_seen": "2026-12-29T23:52:29.828Z",
+      "status": "current",
+      "link_ok": true,
+      "link_checked_at": "2026-12-29T23:52:40.463Z"
+    },
+    {
+      "id": "970526c856b2b3b7",
+      "title": "الدليل التعريفى والتوعوى بمكتب شكاوى التعاقدات العمومية",
+      "number": "",
+      "year": "2025",
+      "type": "مستند",
+      "date_iso": "2025-05-15",
+      "date_precision": "day",
+      "date_source": "تاريخ الصفحة الرسمية",
+      "size": "906 KB",
+      "file_url": "https://media.mof.gov.eg/mof-prd/aldlyl_alteryfa_waltwewa_bmktb_shkawa_alteaqdat_alemwmyt_cadca62f27.pdf",
+      "has_file": true,
+      "link_kind": "stable",
+      "source_name": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
+      "source_url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-68266d4c543c1600089970c1",
+      "verified": true,
+      "verification_note": "مقتبس حرفياً من صفحة رسمية؛ الرابط الرسمي مذكور معه",
+      "last_seen": "2026-12-29T23:52:29.828Z",
+      "first_seen": "2026-12-29T23:52:29.828Z",
+      "status": "current",
+      "link_ok": true,
+      "link_checked_at": "2026-12-29T23:52:43.320Z",
+      "archived": true,
+      "archived_at": "2026-12-29T23:52:43.320Z",
+      "local_path": "docs/guides/970526c856b2b3b7.pdf",
+      "bytes": 927380
+    }
+  ]
+}

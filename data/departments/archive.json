@@ -1,0 +1,18 @@
+{
+  "department": {
+    "id": "archive",
+    "name": "الأرشيف الإلكتروني والبحث في المستندات",
+    "page": "departments/archive"
+  },
+  "site": "التوجيه المالي والإداري",
+  "generated_at": "2026-12-29T23:53:03.148Z",
+  "last_run": "2026-12-29T23:53:03.148Z",
+  "sources": [],
+  "pending": "الأرشيف لا يُزحف مستقلاً: يتغذى من مستندات الأبواب الأخرى. لا مصدر خارجي له.",
+  "coverage": "no_public_source",
+  "counts": {
+    "total": 0,
+    "with_file": 0
+  },
+  "documents": []
+}

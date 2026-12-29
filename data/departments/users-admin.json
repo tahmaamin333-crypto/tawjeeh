@@ -1,0 +1,18 @@
+{
+  "department": {
+    "id": "users-admin",
+    "name": "إدارة المستخدمين والأدوار والصلاحيات",
+    "page": "departments/users-admin"
+  },
+  "site": "التوجيه المالي والإداري",
+  "generated_at": "2026-12-29T23:53:03.147Z",
+  "last_run": "2026-12-29T23:53:03.147Z",
+  "sources": [],
+  "pending": "باب تشغيلي داخلي على المنظومة نفسها، لا يصدر عنه مستند عام.",
+  "coverage": "no_public_source",
+  "counts": {
+    "total": 0,
+    "with_file": 0
+  },
+  "documents": []
+}
