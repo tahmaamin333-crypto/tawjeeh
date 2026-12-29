@@ -541,6 +541,7 @@ function docsBlock(dept) {
     return `<section class="card mt-1"><h2 class="mt-0">المستندات المنشورة</h2><p class="muted">لم يُشغَّل لهذا الباب مصدر رسمي بعد. ${esc(dept.pending || 'يحتاج أن يسمّي المستخدم الموقع الرسمي قبل التشغيل.')}</p></section>`;
   }
   const docs = (data.documents || []).filter((x) => x.status !== 'not_in_latest_listing');
+  const withFile = docs.filter((x) => x.file_url);
   const last = data.last_run || data.generated_at;
   const srcs = [...new Set((data.sources || []).map((s) => s.label))];
   const items = docs.slice(0, 60).map((x) => {
@@ -551,7 +552,7 @@ function docsBlock(dept) {
         : '<span class="small muted">تاريخ غير محدد</span>';
     const link = x.file_url
       ? `<a href="${esc(x.file_url)}" target="_blank" rel="noopener">فتح الملف على الموقع الرسمي</a>`
-      : `<a href="${esc(x.source_url)}" target="_blank" rel="noopener">الصفحة الرسمية</a>`;
+      : `<a href="${esc(x.source_url)}" target="_blank" rel="noopener">صفحة المستند الرسمية</a>`;
     const kind = [x.type, x.number ? `رقم ${x.number}` : '', x.year ? `لسنة ${x.year}` : ''].filter(Boolean).join(' ');
     return `<li class="card" style="margin:0 0 .6rem;text-align:start">
   <p style="margin:0 0 .35rem"><strong>${esc(x.title)}</strong></p>
@@ -559,11 +560,20 @@ function docsBlock(dept) {
   <p class="small" style="margin:0">التاريخ: ${date} · ${link} · <span class="chip">من الموقع الرسمي</span></p>
 </li>`;
   }).join('\n');
+  const today = String(last || '').slice(0, 10);
+  const newToday = docs.filter((x) => String(x.first_seen || '').slice(0, 10) === today).length;
+  const lastNew = docs.map((x) => String(x.first_seen || '').slice(0, 10)).filter(Boolean).sort().pop() || '';
+  const srcRows = (data.sources || []).map((s) => {
+    const st = s.status === 'ok' ? `تم السحب (${ar(s.fetched || 0)} مستند)` : s.status === 'blocked' ? 'الموقع رفض الطلب' : `خطأ: ${esc(s.error || '')}`;
+    return `<li>${esc(s.label)}${s.type ? ` — <span class="small muted">${esc(s.type)}</span>` : ''} — ${esc(st)}</li>`;
+  }).join('');
   return `<section class="card mt-1" id="daily-docs">
   <h2 class="mt-0">المستندات المنشورة</h2>
-  <p class="small muted">يُحدَّث هذا الجدول تلقائياً كل يوم من المصادر الرسمية: ${esc(srcs.join(' — ') || 'لا مصدر')}. آخر تحديث: ${esc(last || '')}. العدد: ${ar(docs.length)} مستند.</p>
+  <p class="small muted">يُحدَّث هذا الجدول تلقائياً كل يوم من المصادر الرسمية: ${esc(srcs.join(' — ') || 'لا مصدر')}. آخر تحديث: ${esc(last || '')}. العدد: ${ar(docs.length)} مستند${withFile.length ? ` (منها ${ar(withFile.length)} بملف)` : ''}.</p>
+  <p class="small muted">${newToday ? `جديد اليوم: ${ar(newToday)} مستند.` : 'لا جديد اليوم: المصادر الرسمية لم تنشر مستنداً جديداً منذ آخر تشغيل.'}${lastNew ? ` آخر مستند أُضيف إلى السجل: ${esc(lastNew)}.` : ''}</p>
+  ${srcRows ? `<ul class="small muted" style="margin:0 0 .6rem;padding-inline-start:1.1rem">${srcRows}</ul>` : ''}
   <p class="small muted">كل صف مقتبس حرفياً من الصفحة الرسمية، والرابط يفتح الملف على موقع الجهة نفسها. ما لم يُذكر له تاريخ يومي مكتوب معه أنه سنة إصدار فقط، وما لا تاريخ له «تاريخ غير محدد». لا يضيف النظام أي رقم أو حكم من عنده.</p>
-  ${docs.length ? `<ul class="doc-list" style="list-style:none;padding:0;margin:0">${items}</ul>` : '<p class="muted">لا توجد مستندات منشورة لهذا القسم.</p>'}
+  ${docs.length ? `<ul class="doc-list" style="list-style:none;padding:0;margin:0">${items}</ul>` : `<p class="muted">لا توجد مستندات منشورة لهذا القسم.</p>${data.pending ? `<p class="small muted">${esc(data.pending)}</p>` : ''}`}
   ${docs.length > 60 ? `<p class="small muted">يُعرض أول 60 مستنداً؛ السجل الكامل في data/departments/${esc(dept.id)}.json</p>` : ''}
 </section>`;
 }
@@ -600,9 +610,15 @@ for (const rel of ['glossary/index.html', 'calculators/index.html', 'supervision
 {
   const rows = DEPTS.map((d) => {
     const data = deptData[d.id];
-    if (!data) return `<li>${esc(d.name)} — <span class="small muted">لم يُشغَّل مصدر رسمي بعد</span></li>`;
+    if (!data) return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — <span class="small muted">لم يُشغَّل مصدر رسمي بعد</span></li>`;
     const n = (data.documents || []).length;
-    return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — ${ar(n)} مستنداً · <span class="small muted">آخر تحديث ${esc(data.last_run || data.generated_at || '')}</span></li>`;
+    if (!n) {
+      const why = data.pending ? esc(String(data.pending).slice(0, 180)) : 'لا يوجد مصدر عام متاح لهذا الباب';
+      return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — <strong>بلا مصدر رسمي عام</strong> · <span class="small muted">${why}</span></li>`;
+    }
+    const okSrc = (data.sources || []).filter((x) => x.status === 'ok').length;
+    const badSrc = (data.sources || []).length - okSrc;
+    return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — ${ar(n)} مستنداً · <span class="small muted">${ar(okSrc)} مصدر يعمل${badSrc ? ` · ${ar(badSrc)} مصدر لم يستجب` : ''} · آخر تحديث ${esc(data.last_run || data.generated_at || '')}</span></li>`;
   }).join('\n');
   const body = `<h1>ما الجديد اليوم</h1>
 <p class="small muted">كل باب يُحدَّث من مصدره الرسمي مرة كل يوم. هذا ملخص حالة كل باب، والتفاصيل في صفحته.</p>

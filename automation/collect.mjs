@@ -9,9 +9,17 @@ import crypto from 'node:crypto';
 const ROOT = process.cwd();
 const CFG = JSON.parse(await fs.readFile(path.join(ROOT, 'automation/departments.json'), 'utf8'));
 const D = CFG.defaults || {};
+// خريطة المصادر الرسمية (data/source-map.json) هي المرجع الأول لمصادر كل باب.
+// departments.json يبقى مرجع الأسماء والصفحات، ويُستخدم كمصدر احتياطي إن غابت الخريطة.
+let SMAP = null;
+try {
+  SMAP = JSON.parse(await fs.readFile(path.join(ROOT, 'data/source-map.json'), 'utf8'));
+} catch {}
+const MAP_DEPT = (id) => (SMAP && SMAP.departments && SMAP.departments[id]) || null;
 const UA = (process.env.TAWJEEH_UA || D.user_agent || 'TawjeehBot/1.0').replace(/[^\x20-\x7E]/g, '').trim() || 'TawjeehBot/1.0';
 const DELAY_MS = Number(process.env.TAWJEEH_DELAY_MS || D.delay_ms || 2500);
-const TIMEOUT_MS = Number(D.timeout_ms || 25000);
+const TIMEOUT_MS = Number(D.timeout_ms || 30000);
+const RETRIES = Number(D.retries ?? 2);
 const HEAD_MAX = Number(D.head_check_max ?? 5);
 const ROBOTS_ON = D.respect_robots !== false;
 
@@ -127,6 +135,150 @@ async function politeFetch(url, { method = 'GET', accept = 'text/html,applicatio
   return res;
 }
 
+// ---------- جلب مع إعادة محاولة ----------
+// الموقع الرسمي قد يتأخر أو يسقط مرة واحدة؛ نحاول مرتين قبل أن نعلن الخطأ.
+async function politeFetchRetry(url, opts = {}, tries = RETRIES) {
+  let lastErr;
+  for (let i = 0; i < Math.max(1, tries); i++) {
+    try {
+      const res = await politeFetch(url, opts);
+      if (res.status >= 500 && i + 1 < tries) {
+        lastErr = new Error(`الموقع أعاد ${res.status}`);
+        await sleep(1500 * (i + 1));
+        continue;
+      }
+      return res;
+    } catch (e) {
+      if (e instanceof Blocked) throw e;
+      lastErr = e;
+      if (i + 1 < tries) await sleep(1500 * (i + 1));
+    }
+  }
+  throw lastErr;
+}
+
+// كاش داخل التشغيل الواحد: نفس الصفحة قد يحتاجها أكثر من باب، فلا نطلبها من الموقع أكثر من مرة.
+const htmlCache = new Map();
+async function getHtml(url, tries = RETRIES) {
+  if (htmlCache.has(url)) return { status: 200, text: htmlCache.get(url), cached: true };
+  const res = await politeFetchRetry(url, {}, tries);
+  if (!res.ok) return { status: res.status, text: '', cached: false };
+  const text = await res.text();
+  htmlCache.set(url, text);
+  return { status: res.status, text, cached: false };
+}
+
+// ---------- محلّل عام لأي صفحة رسمية ----------
+// يستخرج روابط الملفات (pdf/doc/docx/xls/xlsx/ppt/rar/zip) من الصفحة،
+// ويأخذ العنوان من نص الرابط، فإن كان نصاً عاماً مثل «تحميل» أخذه من أقرب عنوان قبله.
+const GENERIC_LINK_WORDS = /^(تحميل|هنا|اضغط|اضغط هنا|عرض|مشاهدة|فتح|فتح الملف|تنزيل|download|view|open|pdf|ملف)$/i;
+
+function extractDocs(html, pageUrl) {
+  const out = [];
+  const seen = new Set();
+  const re = /<(h[1-5])\b[^>]*>([\s\S]*?)<\/\1>|<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+  let lastHeading = '';
+  let m;
+  while ((m = re.exec(html))) {
+    if (m[1]) {
+      const t = clean(m[2]);
+      if (t) lastHeading = t;
+      continue;
+    }
+    const attrs = m[3] || '';
+    const hrefM = attrs.match(/href\s*=\s*"([^"]+)"/i) || attrs.match(/href\s*=\s*'([^']+)'/i);
+    if (!hrefM) continue;
+    const href = decode(hrefM[1]).trim();
+    if (!/\.(pdf|docx?|xlsx?|pptx?|rar|zip)(\?|#|$)/i.test(href)) continue;
+    let abs;
+    try {
+      abs = new URL(href, pageUrl).href;
+    } catch {
+      continue;
+    }
+    const key = urlKey(abs);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let title = clean(m[4]);
+    if (!title || title.length < 5 || GENERIC_LINK_WORDS.test(title)) {
+      title = lastHeading || decodeURIComponent((abs.split('/').pop() || '').replace(/\.[a-z0-9]+$/i, ''));
+    }
+    const yearM = (abs.match(/(20\d{2})/) || [])[1] || (title.match(/(20\d{2})/) || [])[1] || '';
+    out.push({ title, year: yearM, fileUrl: abs, key, linkKind: 'stable', sourcePage: pageUrl });
+  }
+  return out;
+}
+
+function applyFilters(docs, src) {
+  let list = docs;
+  if (src.keywords && src.keywords.length) list = list.filter((d) => src.keywords.some((k) => (d.title + ' ' + (d.type || '')).includes(k)));
+  if (src.exclude_keywords && src.exclude_keywords.length) list = list.filter((d) => !src.exclude_keywords.some((k) => d.title.includes(k)));
+  return list;
+}
+
+async function collectPage(src, log) {
+  const docs = [];
+  const urls = Array.isArray(src.urls) ? src.urls : [src.url];
+  const cap = Number(src.max_docs || 400);
+  for (const u of urls) {
+    let status;
+    let html;
+    try {
+      const r = await getHtml(u);
+      status = r.status;
+      html = r.text;
+    } catch (e) {
+      log.push({ url: u, status: e instanceof Blocked ? 'blocked' : 'error', error: e.message });
+      continue;
+    }
+    if (status !== 200) {
+      log.push({ url: u, status, note: 'توقفنا عند هذه الصفحة' });
+      continue;
+    }
+    const found = applyFilters(extractDocs(html, u), src);
+    log.push({ url: u, status, rows: found.length });
+    for (const d of found) {
+      if (docs.length >= cap) break;
+      docs.push(d);
+    }
+    // بعض المواقع الرسمية تنشر القرارات كصفحات HTML بلا ملف.
+    // عند تعريف entry_pattern نلتقط كل رابط يطابقه كسجل بعنوانه ورابط صفحته الرسمية.
+    if (src.entry_pattern) {
+      const pat = new RegExp(src.entry_pattern, 'i');
+      const seenEntry = new Set(docs.map((d) => d.key));
+      let entries = 0;
+      for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]{0,400}?)<\/a>/gi)) {
+        const href = decode(m[1]).replace(/\s+/g, '').trim();
+        if (!pat.test(href)) continue;
+        const text = clean(m[2]);
+        if (!text || text.length < 12 || GENERIC_LINK_WORDS.test(text)) continue;
+        let abs;
+        try {
+          abs = new URL(href, u).href;
+        } catch {
+          continue;
+        }
+        const key = abs; // صفحات القرارات تختلف بالمعرّف في الاستعلام، فالمفتاح هو الرابط كاملاً
+        if (seenEntry.has(key)) continue;
+        seenEntry.add(key);
+        docs.push({
+          title: text,
+          year: (text.match(/(?:19|20)\d{2}/) || [''])[0],
+          type: src.entry_type || 'قرار',
+          fileUrl: null,
+          key,
+          linkKind: 'page',
+          sourcePage: abs,
+        });
+        entries++;
+        if (docs.length >= cap) break;
+      }
+      if (entries) log.push({ url: u, entries });
+    }
+  }
+  return docs;
+}
+
 // ---------- محلّل الهيئة العامة للخدمات الحكومية ----------
 // صفحة: http://www.gags.gov.eg/Book/index/{section}?page=N
 // صف: <tr><td>رقم</td><td>النوع</td><td>السنة</td><td>الموضوع</td><td><a href="...pdf">…</a></td></tr>
@@ -162,14 +314,13 @@ async function collectGagsSection(src, log) {
   const maxPages = Number(src.max_pages || D.max_pages || 3);
   for (let page = 1; page <= maxPages; page++) {
     const url = `http://www.gags.gov.eg/Book/index/${src.section}` + (page > 1 ? `?page=${page}` : '');
-    const res = await politeFetch(url);
-    if (!res.ok) {
-      log.push({ url, status: res.status, note: 'توقفنا عند هذه الصفحة' });
+    const { status, text: html } = await getHtml(url);
+    if (status !== 200) {
+      log.push({ url, status, note: 'توقفنا عند هذه الصفحة' });
       break;
     }
-    const html = await res.text();
     const rows = parseGags(html, url);
-    log.push({ url, status: res.status, rows: rows.length });
+    log.push({ url, status, rows: rows.length });
     if (!rows.length) break;
     for (const r of rows) {
       if (src.keywords && src.keywords.length) {
@@ -214,26 +365,40 @@ function parseMofDetail(html, pageUrl) {
 }
 
 async function collectMofReleases(src, log) {
-  const listingUrl = `https://mof.gov.eg/ar/financial-data/releases/${src.path}`;
-  const res = await politeFetch(listingUrl);
-  if (!res.ok) {
-    log.push({ url: listingUrl, status: res.status, note: 'توقفنا' });
+  const listingUrl = src.url || `https://mof.gov.eg/ar/financial-data/releases/${src.path}`;
+  const { status: listStatus, text: html } = await getHtml(listingUrl);
+  if (listStatus !== 200) {
+    log.push({ url: listingUrl, status: listStatus, note: 'توقفنا' });
     return [];
   }
-  const html = await res.text();
   const detailUrls = [...new Set([...html.matchAll(/href="(\/ar\/financial-data\/releases\/[^"]*release-[0-9a-f]{16,})"/g)].map((m) => new URL(m[1], listingUrl).href))];
-  log.push({ url: listingUrl, status: res.status, detail_pages: detailUrls.length });
+  log.push({ url: listingUrl, status: listStatus, detail_pages: detailUrls.length });
   const docs = [];
   const cap = Number(src.max_detail_pages || 6);
+  let consecutiveFails = 0;
   for (const du of detailUrls.slice(0, cap)) {
-    const r2 = await politeFetch(du);
-    if (!r2.ok) {
-      log.push({ url: du, status: r2.status });
+    let dh;
+    let dstatus;
+    try {
+      const r2 = await getHtml(du, 1);
+      dh = r2.text;
+      dstatus = r2.status;
+    } catch (e) {
+      consecutiveFails++;
+      log.push({ url: du, status: 'error', error: e.message });
+      if (consecutiveFails >= 3) {
+        log.push({ note: 'توقفنا بعد ٣ صفحات تفاصيل متتالية بلا رد — الباقي يُترك للتشغيل التالي' });
+        break;
+      }
       continue;
     }
-    const dh = await r2.text();
+    consecutiveFails = 0;
+    if (dstatus !== 200) {
+      log.push({ url: du, status: dstatus });
+      continue;
+    }
     const found = parseMofDetail(dh, du);
-    log.push({ url: du, status: r2.status, rows: found.length });
+    log.push({ url: du, status: dstatus, rows: found.length });
     for (const d of found) {
       if (src.keywords && src.keywords.length) {
         if (!src.keywords.some((k) => d.title.includes(k))) continue;
@@ -305,23 +470,52 @@ for (const dept of list) {
   try {
     prev = JSON.parse(await fs.readFile(file, 'utf8'));
   } catch {}
-  const entry = { id: dept.id, name: dept.name, sources: [], added: 0, total: prev?.documents?.length || 0, pending: dept.pending || null };
+  const mapped = MAP_DEPT(dept.id);
+  const sources = mapped && Array.isArray(mapped.sources) && mapped.sources.length ? mapped.sources : dept.sources || [];
+  const pendingNote = (mapped && mapped.note) || dept.pending || null;
+  const coverage = (mapped && mapped.status) || (sources.length ? 'covered' : 'no_public_source');
+  const entry = {
+    id: dept.id,
+    name: dept.name,
+    sources: [],
+    added: 0,
+    total: prev?.documents?.length || 0,
+    pending: pendingNote,
+    coverage,
+  };
 
-  if (!dept.sources || !dept.sources.length) {
-    console.log(`[tawjeeh] ${dept.id}: بلا مصدر (${dept.pending ? 'بانتظار تأكيد' : 'لا مصدر'})`);
-    if (prev) await fs.writeFile(file, JSON.stringify({ ...prev, last_run: nowIso() }, null, 2));
+  if (!sources.length) {
+    console.log(`[tawjeeh] ${dept.id}: بلا مصدر (${pendingNote ? 'سبب موثق' : 'لا مصدر'})`);
+    // نكتب سجلاً لكل باب حتى تظهر حالته صريحة على الموقع، ولا تبقى خانة فاضية بلا تفسير.
+    if (prev?.documents?.length) {
+      await fs.writeFile(file, JSON.stringify({ ...prev, last_run: nowIso(), pending: pendingNote, coverage }, null, 2));
+    } else {
+      const empty = {
+        department: { id: dept.id, name: dept.name, page: dept.page },
+        site: CFG.site?.name || '',
+        generated_at: nowIso(),
+        last_run: nowIso(),
+        sources: [],
+        pending: pendingNote,
+        coverage,
+        counts: { total: 0, with_file: 0 },
+        documents: [],
+      };
+      await fs.writeFile(file, JSON.stringify(empty, null, 2));
+    }
     runReport.departments.push(entry);
     continue;
   }
 
   const all = [];
   let src_archive_max = null;
-  for (const src of dept.sources) {
+  for (const src of sources) {
     const log = [];
     let docs = [];
     try {
       if (src.adapter === 'gags-section') docs = await collectGagsSection(src, log);
       else if (src.adapter === 'mof-releases') docs = await collectMofReleases(src, log);
+      else if (src.adapter === 'page') docs = await collectPage(src, log);
       else throw new Error(`محوّل غير معروف: ${src.adapter}`);
       console.log(`[tawjeeh] ${dept.id} ← ${src.label || src.adapter}: ${docs.length} مستند`);
       if (src.archive_max != null) src_archive_max = src.archive_max;
@@ -334,6 +528,8 @@ for (const dept of list) {
     entry.sources.push({
       label: src.label || src.adapter,
       adapter: src.adapter,
+      type: src.type || '',
+      url: src.url || (src.adapter === 'mof-releases' ? `https://mof.gov.eg/ar/financial-data/releases/${src.path}` : src.adapter === 'gags-section' ? `http://www.gags.gov.eg/Book/index/${src.section}` : (src.urls || []).join(' , ')),
       status: 'ok',
       fetched: docs.length,
       robots: [...robotsCache.values()].map((r) => r.note).slice(-1)[0] || '',
@@ -403,7 +599,8 @@ for (const dept of list) {
     generated_at: nowIso(),
     last_run: nowIso(),
     sources: entry.sources.map(({ log, ...s }) => s),
-    pending: dept.pending || null,
+    pending: pendingNote,
+    coverage,
     counts: { total: documents.length, with_file: documents.filter((d) => d.has_file).length },
     documents: documents.map(({ is_new, ...d }) => d),
   };
