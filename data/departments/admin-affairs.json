@@ -1,0 +1,27 @@
+{
+  "department": {
+    "id": "admin-affairs",
+    "name": "الشؤون الإدارية والخدمات",
+    "page": "departments/admin-affairs"
+  },
+  "site": "التوجيه المالي والإداري",
+  "generated_at": "2026-12-29T23:53:03.148Z",
+  "last_run": "2026-12-29T23:53:03.148Z",
+  "sources": [
+    {
+      "label": "مديرية التربية والتعليم بالجيزة — بوابة الخدمات والتعليمات",
+      "adapter": "page",
+      "type": "صفحات خدمات وتعليمات",
+      "url": "https://www.gizaedu.net/Statement , https://www.gizaedu.net/Tazlomat , https://pre.gizaedu.net/ , https://pre.gizaedu.net/tran.html , https://pre.gizaedu.net/nat.html , https://pre.gizaedu.net/kg.html , http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
+      "status": "ok",
+      "fetched": 0
+    }
+  ],
+  "pending": "قرارات الشؤون الإدارية الداخلية لا تُنشر. المصدر المتاح هو بوابة المديرية: صفحات تعليمات التحويلات والانتداب ورياض الأطفال — تعليمات لا مستندات. أي ملف يُضاف على البوابة يُلتقط تلقائياً.",
+  "coverage": "partial",
+  "counts": {
+    "total": 0,
+    "with_file": 0
+  },
+  "documents": []
+}

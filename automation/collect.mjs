@@ -539,7 +539,23 @@ for (const dept of list) {
   }
 
   if (!all.length) {
-    if (prev) await fs.writeFile(file, JSON.stringify({ ...prev, last_run: nowIso() }, null, 2));
+    if (prev) {
+      await fs.writeFile(file, JSON.stringify({ ...prev, last_run: nowIso(), pending: pendingNote, coverage, sources: entry.sources.map(({ log, ...x }) => x) }, null, 2));
+    } else {
+      // الباب له مصدر يعمل لكنه لم ينشر أي مستند: نكتب سجلاً يشرح ذلك بدل أن يظهر كأنه لم يُشغَّل.
+      const empty = {
+        department: { id: dept.id, name: dept.name, page: dept.page },
+        site: CFG.site?.name || '',
+        generated_at: nowIso(),
+        last_run: nowIso(),
+        sources: entry.sources.map(({ log, ...x }) => x),
+        pending: pendingNote || 'المصدر الرسمي المربوط بهذا الباب استُدعي ولم يُرجع أي مستند في هذا التشغيل.',
+        coverage,
+        counts: { total: 0, with_file: 0 },
+        documents: [],
+      };
+      await fs.writeFile(file, JSON.stringify(empty, null, 2));
+    }
     runReport.departments.push(entry);
     continue;
   }
