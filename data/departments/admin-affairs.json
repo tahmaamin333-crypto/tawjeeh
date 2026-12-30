@@ -6,7 +6,7 @@
   },
   "site": "التوجيه المالي والإداري",
   "generated_at": "2026-12-29T23:53:03.148Z",
-  "last_run": "2026-12-30T00:15:48.395Z",
+  "last_run": "2026-12-30T07:10:48.591Z",
   "sources": [
     {
       "label": "مديرية التربية والتعليم بالجيزة — بوابة الخدمات والتعليمات",
@@ -15,7 +15,7 @@
       "url": "https://www.gizaedu.net/Statement , https://www.gizaedu.net/Tazlomat , https://pre.gizaedu.net/ , https://pre.gizaedu.net/tran.html , https://pre.gizaedu.net/nat.html , https://pre.gizaedu.net/kg.html , http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
       "status": "ok",
       "fetched": 0,
-      "robots": "robots.txt غير موجود (400) — لا قيود معلنة"
+      "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة"
     }
   ],
   "pending": "قرارات الشؤون الإدارية الداخلية لا تُنشر. المصدر المتاح هو بوابة المديرية: صفحات تعليمات التحويلات والانتداب ورياض الأطفال — تعليمات لا مستندات. أي ملف يُضاف على البوابة يُلتقط تلقائياً.",

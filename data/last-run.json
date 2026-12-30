@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-30T00:12:22.974Z",
+  "started_at": "2026-12-30T07:06:51.767Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
@@ -628,11 +628,28 @@
     {
       "id": "hr",
       "name": "الموارد البشرية وشؤون العاملين",
-      "sources": [],
+      "sources": [
+        {
+          "label": "الجهاز المركزي للتنظيم والإدارة — قوانين ومبادئ مستقرة (الخدمة المدنية)",
+          "adapter": "page",
+          "type": "قوانين ولوائح",
+          "url": "https://www.caoa.gov.eg/WebForms/laws.aspx",
+          "status": "ok",
+          "fetched": 0,
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
+          "log": [
+            {
+              "url": "https://www.caoa.gov.eg/WebForms/laws.aspx",
+              "status": "error",
+              "error": "fetch failed"
+            }
+          ]
+        }
+      ],
       "added": 0,
       "total": 0,
-      "pending": "الجهاز المركزي للتنظيم والإدارة (caoa.gov.eg) لا يستجيب: انتهاء مهلة الاتصال من خارج مصر في ٣٠ ديسمبر ٢٠٢٦. ولا يوجد مصدر عام بديل ينشر لوائح الخدمة المدنية وشؤون العاملين. المطلوب: نسخة من قانون الخدمة المدنية ٨١ لسنة ٢٠١٦ ولائحته تُرفع يدوياً، أو تشغيل السحب من شبكة حكومية تصل إلى موقع الجهاز. بوابة المديرية تنشر خدمة طلبات الانتداب (pre.gizaedu.net) وهي خدمة تفاعلية لا مستند، فلا تُحتسب مصدراً.",
-      "coverage": "no_public_source"
+      "pending": "المصدر الرسمي الوحيد المتاح لشؤون العاملين هو صفحة «قوانين ومبادئ مستقرة» على موقع الجهاز المركزي للتنظيم والإدارة: قانون الخدمة المدنية ٨١ لسنة ٢٠١٦ ولائحته التنفيذية ١٢١٦ لسنة ٢٠١٧ وقانون ١٨ لسنة ٢٠١٥ ولائحته ٢٩١٢ لسنة ٢٠١٥. الموقع بطيء (ASP.NET) وكان بيرد بمهلة من بعض الشبكات، فمهلته مضاعفة (٦٠ ثانية). جدول المستندات فيه صفحتان، والمحوّل يقرأ الصفحة الأولى اللي فيها القوانين الأربعة.",
+      "coverage": "partial"
     },
     {
       "id": "admin-affairs",
@@ -645,7 +662,7 @@
           "url": "https://www.gizaedu.net/Statement , https://www.gizaedu.net/Tazlomat , https://pre.gizaedu.net/ , https://pre.gizaedu.net/tran.html , https://pre.gizaedu.net/nat.html , https://pre.gizaedu.net/kg.html , http://www.giza.gov.eg/moderyat/Education/nabza.aspx",
           "status": "ok",
           "fetched": 0,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://www.gizaedu.net/Statement",
@@ -701,7 +718,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
           "status": "ok",
           "fetched": 49,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
@@ -762,7 +779,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
           "status": "ok",
           "fetched": 89,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
@@ -808,7 +825,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
           "status": "ok",
           "fetched": 44,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
@@ -854,7 +871,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
           "status": "ok",
           "fetched": 6,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
@@ -911,7 +928,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
           "status": "ok",
           "fetched": 1,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
@@ -957,7 +974,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
           "status": "ok",
           "fetched": 1,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
@@ -1032,7 +1049,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
           "status": "ok",
           "fetched": 49,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
@@ -1073,7 +1090,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
           "status": "ok",
           "fetched": 26,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
@@ -1104,7 +1121,7 @@
           "url": "https://mped.gov.eg/DynamicPage?id=94 , https://mped.gov.eg/DynamicPage?id=121",
           "status": "ok",
           "fetched": 7,
-          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
+          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
           "log": [
             {
               "url": "https://mped.gov.eg/DynamicPage?id=94",
@@ -1153,5 +1170,5 @@
       "coverage": "no_public_source"
     }
   ],
-  "finished_at": "2026-12-30T00:17:12.536Z"
+  "finished_at": "2026-12-30T07:12:22.677Z"
 }
