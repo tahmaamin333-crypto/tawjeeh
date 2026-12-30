@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-30T08:35:18.828Z",
+  "started_at": "2026-12-30T08:47:17.515Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
@@ -89,7 +89,7 @@
           "type": "كتب دورية",
           "url": "https://mof.gov.eg/ar/financial-data/releases/circulars",
           "status": "ok",
-          "fetched": 89,
+          "fetched": 75,
           "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
           "log": [
             {
@@ -99,8 +99,8 @@
             },
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-65ae3689533a92000728dfd4",
-              "status": 200,
-              "rows": 14
+              "status": "error",
+              "error": "The operation was aborted due to timeout"
             },
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/circulars/release-63b52e867bcab8000872f59c",
@@ -1168,5 +1168,5 @@
       "coverage": "no_public_source"
     }
   ],
-  "finished_at": "2026-12-30T08:40:59.429Z"
+  "finished_at": "2026-12-30T08:53:18.905Z"
 }
