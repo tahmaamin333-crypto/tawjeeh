@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-30T07:24:16.037Z",
+  "started_at": "2026-12-30T08:35:18.828Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
@@ -910,7 +910,7 @@
         }
       ],
       "added": 0,
-      "total": 139,
+      "total": 144,
       "pending": null,
       "coverage": "covered",
       "archived": 3
@@ -926,7 +926,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
           "status": "ok",
           "fetched": 1,
-          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
+          "robots": "robots.txt موجود (200)",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/publications",
@@ -972,7 +972,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
           "status": "ok",
           "fetched": 1,
-          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
+          "robots": "robots.txt موجود (200)",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/other-publications",
@@ -1047,7 +1047,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
           "status": "ok",
           "fetched": 49,
-          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
+          "robots": "robots.txt موجود (200)",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/government-services-reviews",
@@ -1088,7 +1088,7 @@
           "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
           "status": "ok",
           "fetched": 26,
-          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
+          "robots": "robots.txt موجود (200)",
           "log": [
             {
               "url": "https://mof.gov.eg/ar/financial-data/releases/state-owned-company-contracts",
@@ -1119,7 +1119,7 @@
           "url": "https://mped.gov.eg/DynamicPage?id=94 , https://mped.gov.eg/DynamicPage?id=121",
           "status": "ok",
           "fetched": 7,
-          "robots": "تعذر قراءة robots.txt (TypeError) — لا قيود معلنة",
+          "robots": "robots.txt موجود (200)",
           "log": [
             {
               "url": "https://mped.gov.eg/DynamicPage?id=94",
@@ -1168,5 +1168,5 @@
       "coverage": "no_public_source"
     }
   ],
-  "finished_at": "2026-12-30T07:29:39.018Z"
+  "finished_at": "2026-12-30T08:40:59.429Z"
 }
