@@ -621,8 +621,13 @@ for (const rel of ['glossary/index.html', 'calculators/index.html', 'supervision
     const n = (data.documents || []).length;
     if (!n) {
       const why = data.pending ? esc(String(data.pending).slice(0, 180)) : 'لا يوجد مصدر عام متاح لهذا الباب';
-      const hasSrc = (data.sources || []).length > 0;
-      const label = hasSrc ? 'المصدر يعمل لكنه لم ينشر مستندات' : 'بلا مصدر رسمي عام';
+      const srcs0 = data.sources || [];
+      const anyOk = srcs0.some((x) => x.status === 'ok');
+      const label = !srcs0.length
+        ? 'بلا مصدر رسمي عام'
+        : anyOk
+          ? 'المصدر يعمل لكنه لم ينشر مستندات'
+          : 'المصدر محدد ولم يُسحب بعد';
       return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — <strong>${label}</strong> · <span class="small muted">${why}</span></li>`;
     }
     const okSrc = (data.sources || []).filter((x) => x.status === 'ok').length;

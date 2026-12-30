@@ -19,6 +19,8 @@ const MAP_DEPT = (id) => (SMAP && SMAP.departments && SMAP.departments[id]) || n
 const UA = (process.env.TAWJEEH_UA || D.user_agent || 'TawjeehBot/1.0').replace(/[^\x20-\x7E]/g, '').trim() || 'TawjeehBot/1.0';
 const DELAY_MS = Number(process.env.TAWJEEH_DELAY_MS || D.delay_ms || 2500);
 const TIMEOUT_MS = Number(D.timeout_ms || 30000);
+// مهلة قابلة للتعديل لكل مصدر على حدة (بعض مواقع الجهات بطيئة)
+let CURRENT_TIMEOUT = TIMEOUT_MS;
 const RETRIES = Number(D.retries ?? 2);
 const HEAD_MAX = Number(D.head_check_max ?? 5);
 const ROBOTS_ON = D.respect_robots !== false;
@@ -66,7 +68,7 @@ async function robotsFor(url) {
   try {
     const res = await fetch(`${u.origin}/robots.txt`, {
       headers: { 'user-agent': UA, accept: 'text/plain' },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(CURRENT_TIMEOUT),
       redirect: 'follow',
     });
     if (res.status === 200) {
@@ -209,6 +211,37 @@ function extractDocs(html, pageUrl) {
   return out;
 }
 
+// جدول مستندات رسمي: العنوان في الخلية الأولى، السنة والرقم في خلايا منفصلة، والملف في رابط الصف.
+function extractDocTable(html, pageUrl) {
+  const out = [];
+  const seen = new Set();
+  for (const row of html.match(/<tr[\s\S]*?<\/tr>/gi) || []) {
+    const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((m) => clean(m[1]));
+    if (cells.length < 2) continue;
+    const title = cells.find((c) => c.length >= 8 && !/^(الموضوع|تحميل|السنة|الرقم|م)$/.test(c));
+    if (!title) continue;
+    const linkM = row.match(/href\s*=\s*"([^"]+)"/i);
+    let abs = null;
+    if (linkM) {
+      const href = decode(linkM[1]).trim();
+      if (!/^javascript:/i.test(href) && !/^#/.test(href)) {
+        try {
+          abs = new URL(href.replace(/\s+/g, ''), pageUrl).href;
+        } catch {
+          abs = null;
+        }
+      }
+    }
+    const year = cells.find((c) => /^(?:19|20)\d{2}$/.test(c)) || '';
+    const number = cells.find((c) => /^\d{1,5}$/.test(c) && c !== year) || '';
+    const key = abs ? urlKey(abs) : `row:${title}|${year}|${number}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ title, year, number, fileUrl: abs, key, linkKind: 'stable', sourcePage: abs || pageUrl });
+  }
+  return out;
+}
+
 function applyFilters(docs, src) {
   let list = docs;
   if (src.keywords && src.keywords.length) list = list.filter((d) => src.keywords.some((k) => (d.title + ' ' + (d.type || '')).includes(k)));
@@ -220,6 +253,7 @@ async function collectPage(src, log) {
   const docs = [];
   const urls = Array.isArray(src.urls) ? src.urls : [src.url];
   const cap = Number(src.max_docs || 400);
+  CURRENT_TIMEOUT = Number(src.timeout_ms || TIMEOUT_MS);
   for (const u of urls) {
     let status;
     let html;
@@ -235,7 +269,7 @@ async function collectPage(src, log) {
       log.push({ url: u, status, note: 'توقفنا عند هذه الصفحة' });
       continue;
     }
-    const found = applyFilters(extractDocs(html, u), src);
+    const found = applyFilters(src.table_links ? extractDocTable(html, u) : extractDocs(html, u), src);
     log.push({ url: u, status, rows: found.length });
     for (const d of found) {
       if (docs.length >= cap) break;
