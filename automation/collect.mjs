@@ -254,6 +254,8 @@ async function collectPage(src, log) {
   const urls = Array.isArray(src.urls) ? src.urls : [src.url];
   const cap = Number(src.max_docs || 400);
   CURRENT_TIMEOUT = Number(src.timeout_ms || TIMEOUT_MS);
+  let okCount = 0;
+  let lastError = null;
   for (const u of urls) {
     let status;
     let html;
@@ -262,13 +264,16 @@ async function collectPage(src, log) {
       status = r.status;
       html = r.text;
     } catch (e) {
+      lastError = e;
       log.push({ url: u, status: e instanceof Blocked ? 'blocked' : 'error', error: e.message });
       continue;
     }
     if (status !== 200) {
+      lastError = new Error(`الموقع أعاد ${status}`);
       log.push({ url: u, status, note: 'توقفنا عند هذه الصفحة' });
       continue;
     }
+    okCount++;
     const found = applyFilters(src.table_links ? extractDocTable(html, u) : extractDocs(html, u), src);
     log.push({ url: u, status, rows: found.length });
     for (const d of found) {
@@ -310,6 +315,7 @@ async function collectPage(src, log) {
       if (entries) log.push({ url: u, entries });
     }
   }
+  if (!okCount) throw lastError || new Error('لم تُفتح أي صفحة من هذا المصدر');
   return docs;
 }
 
