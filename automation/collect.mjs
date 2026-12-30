@@ -487,7 +487,7 @@ function merge(prev, incoming, ctx) {
   }
   const seenIds = new Set(incoming.map((d) => idOf(`${ctx.deptId}|${d.key || d.fileUrl || `${d.title}|${d.year}|${d.number || ''}`}`)));
   for (const [id, d] of byId) {
-    if (!seenIds.has(id) && d.status === 'current') byId.set(id, { ...d, status: 'not_in_latest_listing' });
+    if (!seenIds.has(id) && d.status === 'current' && !d.pinned) byId.set(id, { ...d, status: 'not_in_latest_listing' });
   }
   const documents = [...byId.values()].sort((a, b) => {
     const y = Number(b.year || 0) - Number(a.year || 0);
