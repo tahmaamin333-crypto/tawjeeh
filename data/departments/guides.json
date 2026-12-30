@@ -5,8 +5,8 @@
     "page": "departments/guides"
   },
   "site": "التوجيه المالي والإداري",
-  "generated_at": "2026-12-30T07:21:40.532Z",
-  "last_run": "2026-12-30T07:21:40.532Z",
+  "generated_at": "2026-12-30T07:29:19.724Z",
+  "last_run": "2026-12-30T07:29:19.724Z",
   "sources": [
     {
       "label": "وزارة المالية — المنشورات العامة والتعليمات والإجراءات",
@@ -51,7 +51,7 @@
       "source_url": "https://mof.gov.eg/ar/financial-data/releases/publications/release-69d386887f29e3000875fd4c",
       "verified": true,
       "verification_note": "مقتبس حرفياً من صفحة رسمية؛ الرابط الرسمي مذكور معه",
-      "last_seen": "2026-12-30T07:21:34.261Z",
+      "last_seen": "2026-12-30T07:29:11.066Z",
       "first_seen": "2026-12-29T23:52:29.828Z",
       "status": "current",
       "link_ok": true,
@@ -74,7 +74,7 @@
       "source_url": "https://mof.gov.eg/ar/financial-data/releases/other-publications/release-68266d4c543c1600089970c1",
       "verified": true,
       "verification_note": "مقتبس حرفياً من صفحة رسمية؛ الرابط الرسمي مذكور معه",
-      "last_seen": "2026-12-30T07:21:34.261Z",
+      "last_seen": "2026-12-30T07:29:11.066Z",
       "first_seen": "2026-12-29T23:52:29.828Z",
       "status": "current",
       "link_ok": true,
