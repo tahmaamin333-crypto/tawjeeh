@@ -621,7 +621,9 @@ for (const rel of ['glossary/index.html', 'calculators/index.html', 'supervision
     const n = (data.documents || []).length;
     if (!n) {
       const why = data.pending ? esc(String(data.pending).slice(0, 180)) : 'لا يوجد مصدر عام متاح لهذا الباب';
-      return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — <strong>بلا مصدر رسمي عام</strong> · <span class="small muted">${why}</span></li>`;
+      const hasSrc = (data.sources || []).length > 0;
+      const label = hasSrc ? 'المصدر يعمل لكنه لم ينشر مستندات' : 'بلا مصدر رسمي عام';
+      return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — <strong>${label}</strong> · <span class="small muted">${why}</span></li>`;
     }
     const okSrc = (data.sources || []).filter((x) => x.status === 'ok').length;
     const badSrc = (data.sources || []).length - okSrc;
