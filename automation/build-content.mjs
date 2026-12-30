@@ -627,7 +627,9 @@ for (const rel of ['glossary/index.html', 'calculators/index.html', 'supervision
         ? 'بلا مصدر رسمي عام'
         : anyOk
           ? 'المصدر يعمل لكنه لم ينشر مستندات'
-          : 'المصدر محدد ولم يُسحب بعد';
+          : data.coverage === 'source_unreachable'
+            ? 'المصدر موثّق لكن السحب الآلي متعذر من شبكة التشغيل'
+            : 'المصدر محدد ولم يُسحب بعد';
       return `<li><a href="${BASE}${d.page}/">${esc(d.name)}</a> — <strong>${label}</strong> · <span class="small muted">${why}</span></li>`;
     }
     const okSrc = (data.sources || []).filter((x) => x.status === 'ok').length;
