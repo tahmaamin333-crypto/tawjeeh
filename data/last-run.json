@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-30T11:27:03.171Z",
+  "started_at": "2026-12-31T11:45:15.233Z",
   "site": "التوجيه المالي والإداري",
   "departments": [
     {
@@ -503,8 +503,8 @@
           ]
         }
       ],
-      "added": 0,
-      "total": 86,
+      "added": 1,
+      "total": 87,
       "pending": null,
       "coverage": "covered",
       "archived": 0
@@ -520,7 +520,7 @@
           "url": "http://www.gags.gov.eg/Book/index/3",
           "status": "ok",
           "fetched": 72,
-          "robots": "robots.txt غير موجود (404) — لا قيود معلنة",
+          "robots": "robots.txt غير موجود (400) — لا قيود معلنة",
           "log": [
             {
               "url": "http://www.gags.gov.eg/Book/index/3",
@@ -1168,5 +1168,5 @@
       "coverage": "no_public_source"
     }
   ],
-  "finished_at": "2026-12-30T11:32:54.397Z"
+  "finished_at": "2026-12-31T11:50:35.291Z"
 }
